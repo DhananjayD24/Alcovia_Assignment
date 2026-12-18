@@ -1,3 +1,4 @@
+import { escalateToCoach } from '../services/action.service.js'
 import { rescheduleSession } from '../services/session.service.js'
 import { searchFaqs } from '../services/faq.service.js'
 import { getProgress } from '../services/progress.service.js'
@@ -37,6 +38,11 @@ export const registry = new Map([
     description: "Move a confirmed scheduled session by exact ID and ISO timestamp with Z or offset. Allow 12 hours notice on both times, three moves per student per month, no overlaps or winter break. Ask for another slot if unavailable.",
     schema: z.strictObject({ session_id: z.string().min(1), new_datetime: z.iso.datetime({ offset: true }) }),
     run: rescheduleSession
+  }],
+  ['escalate_to_coach', {
+    description: "Create a task for the assigned coach when human help is requested. Supply a short reason and factual summary. No message is sent.",
+    schema: z.strictObject({ student_id, reason: text, summary: text }),
+    run: escalateToCoach
   }],
 ])
 
