@@ -1,3 +1,4 @@
+import { rescheduleSession } from '../services/session.service.js'
 import { searchFaqs } from '../services/faq.service.js'
 import { getProgress } from '../services/progress.service.js'
 import { listSessions } from '../services/session.service.js'
@@ -31,6 +32,11 @@ export const registry = new Map([
     description: "Search current program policies by topic or question. Only use returned answers. If results are empty, ask for clarification or offer escalation.",
     schema: z.strictObject({ query: text }),
     run: searchFaqs
+  }],
+  ['reschedule_session', {
+    description: "Move a confirmed scheduled session by exact ID and ISO timestamp with Z or offset. Allow 12 hours notice on both times, three moves per student per month, no overlaps or winter break. Ask for another slot if unavailable.",
+    schema: z.strictObject({ session_id: z.string().min(1), new_datetime: z.iso.datetime({ offset: true }) }),
+    run: rescheduleSession
   }],
 ])
 
