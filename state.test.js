@@ -1,22 +1,23 @@
-import { it, expect } from 'vitest'
+import { it } from 'node:test'
+import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createState } from './state.js'
 
-it('normalizes copies and resets memory and the private log', ({ onTestFinished }) => {
+it('normalizes copies and resets memory and the private log', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'alcovia-'))
-  onTestFinished(() => rmSync(dir, { recursive: true }))
+  t.after(() => rmSync(dir, { recursive: true }))
   const log = join(dir, 'test.jsonl')
   const state = createState(log)
-  expect(state.sessions).toHaveLength(68)
-  expect(state.progress[9].student_id).toBe('ST003')
-  expect(state.progress[22].date).toBe('2026-12-07')
+  assert.equal(state.sessions.length, 68)
+  assert.equal(state.progress[9].student_id, 'ST003')
+  assert.equal(state.progress[22].date, '2026-12-07')
   state.record({ text: 'one\ntwo' })
-  expect(JSON.parse(readFileSync(log))).toEqual({ timestamp: state.meta.now, text: 'one\ntwo' })
+  assert.deepEqual(JSON.parse(readFileSync(log)), { timestamp: state.meta.now, text: 'one\ntwo' })
   state.sessions.pop()
   state.reset()
-  expect(state.sessions).toHaveLength(68)
-  expect(state.actions).toEqual([])
-  expect(readFileSync(log, 'utf8')).toBe('')
+  assert.equal(state.sessions.length, 68)
+  assert.deepEqual(state.actions, [])
+  assert.equal(readFileSync(log, 'utf8'), '')
 })
