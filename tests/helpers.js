@@ -25,6 +25,15 @@ export function sample(name) {
     const example = examples.find(e => e.tool === name)
     const { app } = fixture(t)
     const { body } = await request(app).post('/tools/' + name).send(example.request)
-    assert.deepEqual(body, example.response)
+    const expected = structuredClone(example.response)
+    // The contract allows any unique string for generated receipt IDs.
+    for (const [key, field] of [['task', 'task_id'], ['feedback', 'feedback_id']]) {
+      if (!expected.data[key]) continue
+      const id = body.data[key][field]
+      assert.equal(typeof id, 'string')
+      assert.ok(id.length)
+      expected.data[key][field] = id
+    }
+    assert.deepEqual(body, expected)
   })
 }

@@ -1,10 +1,6 @@
+import { randomUUID } from 'node:crypto'
 import { record } from '../utils/actionLogger.js'
 import { AppError } from '../utils/AppError.js'
-
-function nextId(state, tool, prefix) {
-  const number = state.actions.filter(a => a.tool === tool).length + 1
-  return prefix + '-' + String(number).padStart(4, '0')
-}
 
 export function escalateToCoach(call) {
   const { state, student, args } = call
@@ -12,7 +8,7 @@ export function escalateToCoach(call) {
   const coach = state.coaches.find(c => c.coach_id === coach_id && c.student_ids.includes(student_id))
   if (!coach) throw new AppError('needs_clarification', 'Verify coach assignment first.')
   const task = {
-    task_id: nextId(state, 'escalate_to_coach', 'T'),
+    task_id: 'T-' + randomUUID(),
     student_id, coach_id, reason: args.reason
   }
   record(call, 'escalate_to_coach', task)
@@ -21,7 +17,7 @@ export function escalateToCoach(call) {
 
 export function logFeedback(call) {
   const feedback = {
-    feedback_id: nextId(call.state, 'log_feedback', 'FB'),
+    feedback_id: 'FB-' + randomUUID(),
     student_id: call.student.student_id
   }
   record(call, 'log_feedback', feedback)

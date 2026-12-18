@@ -11,6 +11,7 @@ export function validate(req, res, next) {
   const { role, caller_id, args } = input.data
   const state = req.app.locals.state
   const access = authorize(state, role, caller_id)
+  if (Object.hasOwn(req.body.args, '__proto__')) invalid('Unexpected argument.')
   const parsed = tool.schema.safeParse(args)
   if (!parsed.success) invalid('Check required arguments and formats in GET /tools.')
   const student = parsed.data.student_id && access.requireStudent(parsed.data.student_id)
