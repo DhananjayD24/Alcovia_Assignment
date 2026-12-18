@@ -1,0 +1,14 @@
+node_modules
+.git
+.env
+.env.*
+ASSIGNMENT.md
+coverage
+logs
+*.log
+actions_log.jsonl
+.vscode
+dist
+README.md
+.DS_Store
+Thumbs.db

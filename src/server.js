@@ -1,4 +1,4 @@
 import { createApp } from './app.js'
+import { config } from './config/config.js'
 
-const port = process.env.PORT || 3000
-createApp().listen(port, () => console.log('Listening on port', port))
+createApp().listen(config.port, config.host, () => console.log('Listening on port', config.port))
