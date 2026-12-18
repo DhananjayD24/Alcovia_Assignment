@@ -18,3 +18,12 @@ export function escalateToCoach(call) {
   record(call, 'escalate_to_coach', task)
   return { task }
 }
+
+export function logFeedback(call) {
+  const feedback = {
+    feedback_id: nextId(call.state, 'log_feedback', 'FB'),
+    student_id: call.student.student_id
+  }
+  record(call, 'log_feedback', feedback)
+  return { feedback }
+}

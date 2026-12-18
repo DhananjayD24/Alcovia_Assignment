@@ -1,3 +1,4 @@
+import { logFeedback } from '../services/action.service.js'
 import { escalateToCoach } from '../services/action.service.js'
 import { rescheduleSession } from '../services/session.service.js'
 import { searchFaqs } from '../services/faq.service.js'
@@ -43,6 +44,11 @@ export const registry = new Map([
     description: "Create a task for the assigned coach when human help is requested. Supply a short reason and factual summary. No message is sent.",
     schema: z.strictObject({ student_id, reason: text, summary: text }),
     run: escalateToCoach
+  }],
+  ['log_feedback', {
+    description: "Record feedback or a complaint for one student. Pass their actual comments in text. Returns a receipt only and does not notify the coach.",
+    schema: z.strictObject({ student_id, text }),
+    run: logFeedback
   }],
 ])
 
