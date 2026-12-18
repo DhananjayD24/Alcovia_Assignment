@@ -1,3 +1,4 @@
+import { searchFaqs } from '../services/faq.service.js'
 import { getProgress } from '../services/progress.service.js'
 import { listSessions } from '../services/session.service.js'
 import { getRoadmap } from '../services/roadmap.service.js'
@@ -25,6 +26,11 @@ export const registry = new Map([
     description: "Read progress oldest first. Optional YYYY-MM-DD bounds are inclusive. Empty entries mean no logs for this period.",
     schema: z.strictObject({ student_id, from: z.iso.date().optional(), to: z.iso.date().optional() }),
     run: getProgress
+  }],
+  ['search_faqs', {
+    description: "Search current program policies by topic or question. Only use returned answers. If results are empty, ask for clarification or offer escalation.",
+    schema: z.strictObject({ query: text }),
+    run: searchFaqs
   }],
 ])
 
