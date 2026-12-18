@@ -1,3 +1,4 @@
+import { listSessions } from '../services/session.service.js'
 import { getRoadmap } from '../services/roadmap.service.js'
 import { listStudents } from '../services/student.service.js'
 import { text, student_id } from '../schemas/tools.schema.js'
@@ -13,6 +14,11 @@ export const registry = new Map([
     description: "Read goals and milestone statuses for one authorized ID. On needs_clarification ask the coach to reconcile conflicting records. Never infer missing goals.",
     schema: z.strictObject({ student_id }),
     run: getRoadmap
+  }],
+  ['list_sessions', {
+    description: "List sessions earliest first. Upcoming means future scheduled starts, past uses elapsed starts. Omit status for all including cancellations. Use the returned session_id for moves.",
+    schema: z.strictObject({ student_id, status: z.enum(['upcoming', 'past']).optional() }),
+    run: listSessions
   }],
 ])
 
