@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+actions_log.jsonl
+coverage/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+dist/
+ASSIGNMENT.md
