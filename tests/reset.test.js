@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createState } from './state.js'
+import { createState } from '../src/repositories/data.repository.js'
 
 it('normalizes copies and resets memory and the private log', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'alcovia-'))

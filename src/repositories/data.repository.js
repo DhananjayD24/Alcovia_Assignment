@@ -1,7 +1,7 @@
 import { readFileSync, appendFileSync, writeFileSync } from 'node:fs'
 
 function read(name) {
-  return JSON.parse(readFileSync(new URL('./data/' + name + '.json', import.meta.url), 'utf8'))
+  return JSON.parse(readFileSync(new URL('../../data/' + name + '.json', import.meta.url), 'utf8'))
 }
 
 function load() {
@@ -27,7 +27,7 @@ function load() {
   }
 }
 
-export function createState(log = new URL('./actions_log.jsonl', import.meta.url)) {
+export function createState(log = new URL('../../actions_log.jsonl', import.meta.url)) {
   const state = load()
   state.record = action => {
     const entry = { timestamp: state.meta.now, ...action }
