@@ -1,3 +1,4 @@
+import { getProgress } from '../services/progress.service.js'
 import { listSessions } from '../services/session.service.js'
 import { getRoadmap } from '../services/roadmap.service.js'
 import { listStudents } from '../services/student.service.js'
@@ -19,6 +20,11 @@ export const registry = new Map([
     description: "List sessions earliest first. Upcoming means future scheduled starts, past uses elapsed starts. Omit status for all including cancellations. Use the returned session_id for moves.",
     schema: z.strictObject({ student_id, status: z.enum(['upcoming', 'past']).optional() }),
     run: listSessions
+  }],
+  ['get_progress', {
+    description: "Read progress oldest first. Optional YYYY-MM-DD bounds are inclusive. Empty entries mean no logs for this period.",
+    schema: z.strictObject({ student_id, from: z.iso.date().optional(), to: z.iso.date().optional() }),
+    run: getProgress
   }],
 ])
 
